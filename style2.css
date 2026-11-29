@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    background-image: url('logo.jpg'); /* Replace with your logo image path */
+    background-size: cover;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 20px;
+}
+
+h1 {
+    font-family: Archivo_Black, sans-serif;
+    font-size: 50px;
+    color: #2f2b5a;
+}
+
+#navbar {
+    background: #008000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* Link Styling */
+#navbar a {
+    margin: 0 40px;
+    text-align: center;
+    text-decoration: none;
+    color: #fffdfd;
+    font-size: 18px;
+    position: relative;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+/* Niche Underline / Dag (Hidden by default) */
+#navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #ffffff; /* Dag er color (White) */
+    transition: width 0.3s ease-in-out;
+}
+
+/* Hover and Active State Underline */
+#navbar a:hover::after,
+#navbar a.active::after {
+    width: 100%;
+}
+#navbar {
+    background: #008000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: sticky; /* Page scroll korleo upore atke thakbe */
+    top: 0;            /* Screen er ekdom upore thakbe */
+    z-index: 1000;     /* Jate onno kono content navbar er upore chole na ashe */
+}
+body{
+    background:#f3f4f6;
+    font-family:Arial, sans-serif;
+}
+.services-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: Arial, sans-serif;
+}
+
+.main-title {
+  text-align: center;
+  color: #008000;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+.service-card {
+  background: #ffffff;
+  border-left: 5px solid #008000;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.service-card h3 {
+  color: #0f172a;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.service-card p {
+  color: #334155;
+  line-height: 1.6;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.book-btn {
+  display: inline-block;
+  margin-top: 15px;
+  background-color: #008000;
+  color: #ffffff;
+  padding: 10px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.book-btn:hover {
+  background-color: #129e29;
+  transform: translateY(-2px);
+}

@@ -1,0 +1,290 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    background-image: url('logo.jpg'); /* Replace with your logo image path */
+    background-size: cover;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 20px;
+}
+
+h1 {
+    font-family: Archivo_Black, sans-serif;
+    font-size: 50px;
+    color: #129e29;
+}
+
+#navbar {
+    background: #008000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* Link Styling */
+#navbar a {
+    margin: 0 40px;
+    text-align: center;
+    text-decoration: none;
+    color: #fffdfd;
+    font-size: 18px;
+    position: relative;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+/* Niche Underline / Dag (Hidden by default) */
+#navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #ffffff; /* Dag er color (White) */
+    transition: width 0.3s ease-in-out;
+}
+
+/* Hover and Active State Underline */
+#navbar a:hover::after,
+#navbar a.active::after {
+    width: 100%;
+}
+
+/* Bakigulo unchanged thakbe */
+.service-section {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 30px;
+}
+#navbar {
+    background: #008000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: sticky; /* Page scroll korleo upore atke thakbe */
+    top: 0;            /* Screen er ekdom upore thakbe */
+    z-index: 1000;     /* Jate onno kono content navbar er upore chole na ashe */
+}
+.image-box {
+    width: 50%;
+}
+
+.image-box img {
+    width: 100%;
+    display: block;
+    border-radius: 15px;
+}
+
+.text-box {
+    width: 50%;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+.text-box h1 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.text-box h3 {
+    font-size: 22px;
+    margin-top: 20px;
+}
+
+.text-box p {
+    font-size: 17px;
+}
+
+.text-box ul {
+    padding-left: 20px;
+}
+
+.text-box li {
+    margin: 8px 0;
+}
+
+.contact-box {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #0f172a;
+    color: white;
+    font-size: 17px;
+}
+
+.termite-section {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 70px auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.termite-image {
+    width: 48%;
+}
+
+.termite-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.termite-content {
+    width: 52%;
+    font-family: Arial, sans-serif;
+    color: #111827;
+    line-height: 1.7;
+}
+
+.termite-content h1 {
+    font-size: 36px;
+    margin: 0 0 8px;
+    color: #0f172a;
+}
+
+.termite-content h2 {
+    font-size: 24px;
+    margin: 0 0 20px;
+    color: #b8860b;
+}
+
+.termite-content p {
+    font-size: 17px;
+    margin: 0 0 18px;
+}
+
+.termite-content h3 {
+    font-size: 23px;
+    margin: 25px 0 12px;
+    color: #0f172a;
+}
+
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.service-list li {
+    position: relative;
+    padding: 9px 0 9px 32px;
+    font-size: 16px;
+}
+
+.service-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: green;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.termite-highlight {
+    margin-top: 25px;
+    padding: 18px 20px;
+    border-left: 5px solid green;
+    background: #ffffff;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.termite-contact {
+    margin-top: 20px;
+    padding: 17px 20px;
+    background: #192133;
+    color: white;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.termite-contact a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.brand-text {
+    margin-top: 18px !important;
+    font-size: 16px !important;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .termite-section {
+        flex-direction: column;
+        gap: 30px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .termite-image,
+    .termite-content {
+        width: 100%;
+    }
+
+    .termite-content h1 {
+        font-size: 28px;
+    }
+
+    .termite-content h2 {
+        font-size: 21px;
+    }
+
+    .termite-content p {
+        font-size: 16px;
+    }
+}
+/* Explore More Services Button */
+.explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #ffffff;      /* White background */
+  color: #008000;                 /* Green text color */
+  padding: 12px 28px;
+  border-radius: 12px;            /* Rounded corners */
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  border: 2px solid #008000;       /* Green border */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+/* Mouse hover korle Green color hobe */
+.explore-btn:hover {
+  background-color: #008000;      /* Green background on hover */
+  color: #ffffff;                 /* White text on hover */
+  box-shadow: 0 6px 15px rgba(0, 128, 0, 0.3);
+  transform: translateY(-2px);    /* Dynamic lift effect */
+}

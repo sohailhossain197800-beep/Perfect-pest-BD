@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    background-image: url('logo.jpg'); /* Replace with your logo image path */
+    background-size: cover;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 20px;
+}
+
+h1 {
+    font-family: Archivo_Black, sans-serif;
+    font-size: 50px;
+    color: #222664;
+}
+
+#navbar {
+    background: #008000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* Link Styling */
+#navbar a {
+    margin: 0 40px;
+    text-align: center;
+    text-decoration: none;
+    color: #fffdfd;
+    font-size: 18px;
+    position: relative;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+/* Niche Underline / Dag (Hidden by default) */
+#navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #ffffff; /* Dag er color (White) */
+    transition: width 0.3s ease-in-out;
+}
+
+/* Hover and Active State Underline */
+#navbar a:hover::after,
+#navbar a.active::after {
+    width: 100%;
+}
+#navbar {
+    background: #008000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: sticky; /* Page scroll korleo upore atke thakbe */
+    top: 0;            /* Screen er ekdom upore thakbe */
+    z-index: 1000;     /* Jate onno kono content navbar er upore chole na ashe */
+}
+/* Video Section Container */
+.video-section {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 20px;
+  font-family: Arial, sans-serif;
+}
+
+.video-container {
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+/* Title Styling */
+.section-title {
+  font-size: 32px;
+  color: #1a237e;
+  font-weight: 800;
+  margin-bottom: 30px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60%;
+  height: 4px;
+  background-color: #008000;
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+/* Video Grid Setup */
+.video-grid {
+  display: grid;
+  gap: 25px;
+  justify-content: center;
+}
+
+/* Vertical Videos (3 Columns) */
+.vertical-grid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Horizontal Single Video */
+.single-grid {
+  grid-template-columns: minmax(300px, 750px);
+}
+
+/* Video Card Styles & Hover Effects */
+.video-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  aspect-ratio: 9 / 16; /* Vertical Reels/Shorts Ratio */
+}
+
+.video-card.wide-card {
+  aspect-ratio: 16 / 9; /* Horizontal Video Ratio */
+}
+
+.video-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 128, 0, 0.2);
+}
+
+.video-card iframe,
+.video-card video {
+  width: 100%;
+  height: 100%;
+  border: none;
+  object-fit: cover;
+}
+
+/* Responsive Styles for Mobile */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 24px;
+  }
+
+  .vertical-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+  }
+}

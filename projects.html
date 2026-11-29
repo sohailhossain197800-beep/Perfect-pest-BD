@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="style5.css">
+</head>
+<body>
+ 
+<div id="navbar">
+    <div class="logo"></div>
+    <a href="Home.html" class="nav-link">হোম</a> 
+    <a href="education.html" class="nav-link">সেবা সমুহ</a>  
+    <a href="experience.html" class="nav-link">কেন আমরা</a> 
+    <a href="overview.html" class="nav-link">Review</a>
+    <a href="projects.html" class="nav-link">Your account</a>
+</div>
+
+    <!-- ================= SIGN UP BOX ================= -->
+
+    <div class="signup-box" id="signupBox">
+        <center>
+            <h2>Sign Up</h2>
+        </center>
+        <form id="signupForm">
+
+            <!-- Name -->
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="আপনার নাম লিখুন" autocomplete="name" required>
+            <br><br>
+
+            <!-- Email -->
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="আপনার ইমেইল লিখুন" autocomplete="email" required>
+            <br><br>
+
+            <!-- Password -->
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="আপনার পাসওয়ার্ড লিখুন" autocomplete="new-password" required>
+            <br><br>
+
+            <!-- Phone Number -->
+            <label for="number">Number:</label>
+            <input type="tel" id="number" name="number" placeholder="আপনার ফোন নম্বর লিখুন" autocomplete="tel" required>
+            <br><br>
+
+            <!-- Division -->
+            <center>
+                <h3>আপনার বিভাগ</h3>
+                <select name="City" id="City">
+                    <option value="Dhaka">ঢাকা</option>
+                    <option value="Chittagong">চট্টগ্রাম</option>
+                    <option value="Khulna">খুলনা</option>
+                    <option value="Rajshahi">রাজশাহী</option>
+                    <option value="Cumilla">কুমিল্লা</option>
+                    <option value="Barishal">বরিশাল</option>
+                    <option value="Sylhet">সিলেট</option>
+                    <option value="Rangpur">রংপুর</option>
+                    <option value="Mymensingh">ময়মনসিংহ</option>
+                </select>
+           
+            <br><br>
+
+            <!-- Address -->
+            <label for="address">আপনার বিস্তারিত ঠিকানা:</label>
+            <input type="text" name="address" id="address" required>
+            <br><br>
+
+            <!-- Gender -->
+            <label>Gender:</label>
+            <input type="radio" value="Male" name="gender" id="male">
+            <label for="male">Male</label>
+
+            <input type="radio" value="Female" name="gender" id="female">
+            <label for="female">Female</label>
+
+            <input type="radio" value="Other" name="gender" id="other">
+            <label for="other">Other</label>
+            <br><br>
+
+            <!-- Submit -->
+            
+                <input type="submit" value="Submit">
+            </center>
+        </form>
+
+        <p class="toggle-text">
+            Already have an account? <button id="showLoginBtn" class="link-btn">Log In</button>
+        </p>
+        <p class="toggle-text">
+            Want to remove account? <button class="showDeleteBtn link-btn-danger">Delete Account</button>
+        </p>
+    </div>
+
+
+    <!-- ================= LOG IN BOX ================= -->
+
+    <div class="signup-box" id="loginBox" style="display: none;">
+        <center>
+            <h2>Log In</h2>
+            <form id="loginForm">
+                <label for="loginEmail">Email:</label>
+                <input type="email" id="loginEmail" name="loginEmail" placeholder="আপনার ইমেইল লিখুন" autocomplete="email" required>
+                <br><br>
+
+                <label for="loginPassword">Password:</label>
+                <input type="password" id="loginPassword" name="loginPassword" placeholder="Enter your Password" autocomplete="current-password" required>
+                <br><br>
+
+                <button type="submit">Log In</button>
+            </form>
+            <p id="authMessage" style="margin-top: 15px; font-weight: bold;"></p>
+            <p class="toggle-text">
+                Don't have an account? <button id="showSignupBtn" class="link-btn">Sign Up</button>
+            </p>
+            <p class="toggle-text">
+                Want to remove account? <button class="showDeleteBtn link-btn-danger">Delete Account</button>
+            </p>
+        </center>
+    </div>
+
+
+    <!-- ================= ACCOUNT BOX ================= -->
+
+    <div class="account-box" id="accountBox" style="display: none;">
+
+        <h2>Your Account</h2>
+
+        <p><strong>আপনার নাম:</strong> <span id="accountName"></span></p>
+        <p><strong>ইমেইল:</strong> <span id="accountEmail"></span></p>
+        <p><strong>ফোন:</strong> <span id="accountPhone"></span></p>
+        <p><strong>বিভাগ:</strong> <span id="accountDivision"></span></p>
+        <p><strong>ঠিকানা:</strong> <span id="accountAddress"></span></p>
+        <p><strong>লিঙ্গ:</strong> <span id="accountGender"></span></p>
+
+        <div class="account-btn-group">
+            <button onclick="logout()" class="btn-logout">Log Out</button>
+            <button class="showDeleteBtn btn-delete">Delete Account</button>
+        </div>
+
+    </div>
+
+
+    <!-- ================= DELETE ACCOUNT CONFIRMATION BOX ================= -->
+
+    <div class="signup-box" id="deleteBox" style="display: none;">
+        <center>
+            <h2>Delete Account</h2>
+            <p style="margin-bottom: 15px; font-size: 13px; color: #666;">মুছে ফেলার জন্য ইমেইল ও পাসওয়ার্ড দিন</p>
+            
+            <form id="deleteForm">
+                <label for="deleteEmail">Email:</label>
+                <input type="email" id="deleteEmail" name="deleteEmail" placeholder="আপনার ইমেইল লিখুন" autocomplete="email" required>
+                <br><br>
+
+                <label for="deletePassword">Password:</label>
+                <input type="password" id="deletePassword" name="deletePassword" placeholder="আপনার পাসওয়ার্ড লিখুন" autocomplete="current-password" required>
+                <br><br>
+
+                <button type="submit" class="btn-delete">Confirm Delete</button>
+            </form>
+            <p id="deleteMessage" style="margin-top: 15px; font-weight: bold;"></p>
+            <p class="toggle-text">
+                <button id="cancelDeleteBtn" class="link-btn">Cancel</button>
+            </p>
+        </center>
+    </div>
+
+    <!-- JS Link -->
+    <script src="script.js"></script>
+</body>
+</html>

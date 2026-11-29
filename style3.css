@@ -1,0 +1,394 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    background-image: url('logo.jpg'); /* Replace with your logo image path */
+    background-size: cover;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 20px;
+}
+
+h1 {
+    font-family: Archivo_Black, sans-serif;
+    font-size: 50px;
+    color: white;
+}
+
+#navbar {
+    background: #008000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* Link Styling */
+#navbar a {
+    margin: 0 40px;
+    text-align: center;
+    text-decoration: none;
+    color: #fffdfd;
+    font-size: 18px;
+    position: relative;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+/* Niche Underline / Dag (Hidden by default) */
+#navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #ffffff; /* Dag er color (White) */
+    transition: width 0.3s ease-in-out;
+}
+
+/* Hover and Active State Underline */
+#navbar a:hover::after,
+#navbar a.active::after {
+    width: 100%;
+}
+#navbar {
+    background: #008000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: sticky; /* Page scroll korleo upore atke thakbe */
+    top: 0;            /* Screen er ekdom upore thakbe */
+    z-index: 1000;     /* Jate onno kono content navbar er upore chole na ashe */
+}
+body{
+    background:#f3f4f6;
+    font-family:Arial, sans-serif;
+}
+/* =========================
+   BLOG PAGE
+========================= */
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: Arial, "Noto Sans Bengali", sans-serif;
+
+    background: #f5f7f6;
+    color: #222;
+
+    line-height: 1.8;
+}
+
+
+/* Main Container */
+
+.blog-container {
+    width: 90%;
+    max-width: 1000px;
+
+    margin: 40px auto;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.blog-header {
+    background: green;
+
+    color: white;
+
+    padding: 45px 25px;
+
+    border-radius: 16px;
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+.blog-header h1 {
+    margin: 0;
+
+    font-size: 40px;
+}
+
+.blog-header p {
+    margin-top: 10px;
+
+    color: #292a5c;
+
+    font-size: 22px;
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.blog-intro {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    margin-bottom: 30px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.blog-intro h2 {
+    color: #087f3f;
+
+    margin-top: 0;
+}
+
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.section-title {
+    color: #087f3f;
+
+    margin-bottom: 20px;
+
+    font-size: 28px;
+}
+
+
+/* =========================
+   SERVICE CARDS
+========================= */
+
+.service-card {
+    background: white;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    border-radius: 15px;
+
+    border-left: 6px solid #087f3f;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+
+    transition: 0.3s;
+}
+
+
+/* Hover Effect */
+
+.service-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.10);
+}
+
+
+.service-card h3 {
+    margin-top: 0;
+
+    color: #0f172a;
+
+    font-size: 23px;
+}
+
+
+.service-card p {
+    margin-bottom: 12px;
+}
+
+
+/* =========================
+   WHY US
+========================= */
+
+.why-us {
+    background: white;
+
+    padding: 30px;
+
+    margin-top: 30px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+
+.why-us ul {
+    padding-left: 25px;
+}
+
+
+.why-us li {
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   IMPORTANT BOX
+========================= */
+
+.important-box {
+    background: #fff7d6;
+
+    padding: 25px;
+
+    margin-top: 30px;
+
+    border-left: 6px solid #d4af37;
+
+    border-radius: 12px;
+}
+
+
+.important-box h2 {
+    margin-top: 0;
+
+    color: #0f172a;
+}
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-box {
+    background: #087f3f;
+
+    color: white;
+
+    padding: 35px 25px;
+
+    margin-top: 30px;
+
+    border-radius: 16px;
+
+    text-align: center;
+}
+
+
+.contact-box h2 {
+    margin-top: 0;
+
+    font-size: 28px;
+}
+
+
+.phone-number {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    padding: 12px 25px;
+
+    background: white;
+
+    color: #087f3f;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 22px;
+
+    font-weight: bold;
+}
+
+
+.phone-number:hover {
+    background: Red;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.blog-footer {
+    text-align: center;
+
+    margin-top: 30px;
+
+    color: #555;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    .blog-container {
+        width: 92%;
+
+        margin: 20px auto;
+    }
+
+
+    .blog-header {
+        padding: 35px 18px;
+    }
+
+
+    .blog-header h1 {
+        font-size: 28px;
+    }
+
+
+    .blog-header p {
+        font-size: 16px;
+    }
+
+
+    .blog-intro,
+    .service-card,
+    .why-us,
+    .important-box {
+        padding: 20px;
+    }
+
+
+    .section-title {
+        font-size: 24px;
+    }
+
+
+    .service-card h3 {
+        font-size: 20px;
+    }
+
+
+    .contact-box {
+        padding: 25px 18px;
+    }
+
+
+    .contact-box h2 {
+        font-size: 23px;
+    }
+
+
+    .phone-number {
+        font-size: 19px;
+    }
+
+}

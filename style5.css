@@ -1,0 +1,156 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    background-image: url('logo.jpg');
+    background-size: cover;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 20px;
+}
+
+h1 {
+    font-family: Archivo_Black, sans-serif;
+    font-size: 50px;
+    color: #129e29;
+}
+
+#navbar {
+    background: #008000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+#navbar a {
+    margin: 0 40px;
+    text-align: center;
+    text-decoration: none;
+    color: #fffdfd;
+    font-size: 18px;
+    position: relative;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+#navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #ffffff;
+    transition: width 0.3s ease-in-out;
+}
+
+#navbar a:hover::after,
+#navbar a.active::after {
+    width: 100%;
+}
+
+.signup-box {
+    width: 350px;
+    margin: 50px auto;
+    padding: 30px 30px 20px 20px;
+    background: white;
+    border: 1px solid #070707;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(2, 2, 2, 0.15);
+    box-sizing: border-box;
+}
+
+.account-box {
+    display: none;
+    width: 500px;
+    margin: 50px auto;
+    padding: 30px 35px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(34, 34, 34, 0.15);
+    box-sizing: border-box;
+}
+
+.account-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.account-box p {
+    font-size: 17px;
+    margin: 15px 0;
+}
+
+.account-btn-group {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 25px;
+}
+
+.btn-logout {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #008000;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-delete {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #d9534f;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-logout:hover {
+    background: #006400;
+}
+
+.btn-delete:hover {
+    background: #c9302c;
+}
+
+.toggle-text {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #333;
+    text-align: center;
+}
+
+.link-btn {
+    background: none;
+    border: none;
+    color: #008000;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 0;
+}
+
+.link-btn-danger {
+    background: none;
+    border: none;
+    color: #d9534f;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 0;
+}
