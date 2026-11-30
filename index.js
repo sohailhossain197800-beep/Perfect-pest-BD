@@ -18,5 +18,18 @@ document.addEventListener("DOMContentLoaded", function() {
         } else {
             link.classList.remove("active");
         }
+        
+const heroVideo = document.querySelector(".hero-video");
+
+if (heroVideo) {
+    heroVideo.addEventListener("loadedmetadata", () => {
+        heroVideo.playbackRate = 0.65;
+    });
+
+    heroVideo.addEventListener("ended", () => {
+        heroVideo.pause();
+    });
+}
+
     });
 });
