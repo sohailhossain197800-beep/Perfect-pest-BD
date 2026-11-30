@@ -95,7 +95,7 @@ h1 {
     position: absolute;
     top: 0;
     right: 0;
-    width: 78%;
+    width: 100%;
     height: 100%;
     object-fit: cover;
     z-index: 0;
