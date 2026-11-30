@@ -288,3 +288,163 @@ h1 {
   box-shadow: 0 6px 15px rgba(0, 128, 0, 0.3);
   transform: translateY(-2px);    /* Dynamic lift effect */
 }
+
+/* ==================================
+   MOBILE RESPONSIVE DESIGN
+   Perfect Pest BD
+================================== */
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Navbar Responsive */
+@media (max-width: 768px) {
+
+    #navbar {
+        height: auto;
+        min-height: 70px;
+        padding: 12px 8px;
+        flex-wrap: wrap;
+        gap: 12px 5px;
+        justify-content: center;
+    }
+
+    .logo {
+        width: 45px;
+        height: 45px;
+        margin-right: 8px;
+    }
+
+    #navbar a {
+        margin: 5px 9px;
+        font-size: 14px;
+        padding-bottom: 4px;
+    }
+
+    /* Main Heading */
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    /* Bed Bug Section */
+    .service-section {
+        flex-direction: column;
+        gap: 25px;
+        margin: 25px auto;
+        padding: 15px;
+        width: 100%;
+    }
+
+    .service-section .bug-image,
+    .service-section .text-box {
+        width: 100%;
+    }
+
+    .service-section .bug-image img {
+        width: 100%;
+        height: auto !important;
+        max-height: 420px;
+        object-fit: contain;
+        display: block;
+        border-radius: 12px;
+    }
+
+    .text-box {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .text-box h1 {
+        font-size: 27px;
+    }
+
+    .text-box h3 {
+        font-size: 20px;
+    }
+
+    .text-box p {
+        font-size: 15px;
+    }
+
+    /* Termite Section */
+    .termite-section {
+        flex-direction: column;
+        gap: 25px;
+        padding: 15px;
+        margin: 25px auto;
+    }
+
+    .termite-image,
+    .termite-content {
+        width: 100%;
+    }
+
+    .termite-image img {
+        width: 100%;
+        height: auto;
+    }
+
+    .termite-content h1 {
+        font-size: 27px;
+    }
+
+    .termite-content h2 {
+        font-size: 20px;
+    }
+
+    .termite-content p {
+        font-size: 15px;
+    }
+
+    /* Explore Button */
+    .explore-btn {
+        font-size: 15px;
+        padding: 11px 20px;
+    }
+
+    /* Contact Box */
+    .termite-contact,
+    .contact-box {
+        padding: 15px;
+        font-size: 15px;
+    }
+}
+
+/* Small Mobile Screens */
+@media (max-width: 480px) {
+
+    #navbar a {
+        margin: 4px 6px;
+        font-size: 13px;
+    }
+
+    .logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .text-box h1,
+    .termite-content h1 {
+        font-size: 24px;
+    }
+
+    .service-section,
+    .termite-section {
+        padding: 12px;
+    }
+}
