@@ -99,7 +99,7 @@ h1 {
     height: 100%;
     width: 85%;
     object-fit: contain;
-    object-position: right center;
+    object-position: center;
 
     z-index: 1;
 }
