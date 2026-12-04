@@ -108,9 +108,9 @@ h1 {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) !important;
-    width: 520px;
+    width: 1080px;
     max-width: 90%;
-    height: 340px;
+    height: 1920px;
     max-height: 80%;
     object-fit: contain;
     object-position: center center;
