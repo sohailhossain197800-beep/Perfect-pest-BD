@@ -94,72 +94,63 @@ h1 {
 .hero-section {
     position: relative;
     width: 100%;
-    min-height: 600px;
+    height: 100vh;            /* fallback */
+    height: 100svh;           /* phone e address bar er jonno thik thake */
+    min-height: 500px;
+    margin: 0;
+    padding: 0;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    padding: 40px 8%;
-    box-sizing: border-box;
     overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;          /* faka rakhbe na, pura bhore dibe */
+    object-position: center top; /* top fix thakbe, kete gele niche theke katbe */
+    z-index: 0;
+}
+
+/* Text porar jonno halka white gradient */
+.hero-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(255, 255, 255, 0.7) 40%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    z-index: 1;
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
-    flex: 1;
     max-width: 560px;
+    padding: 0 8%;
 }
 
-.hero-video {
-    flex-shrink: 0;
-    height: min(560px, 75vh);   /* screen er height er sathe milay */
-    aspect-ratio: 9 / 16;       /* width auto hisebe 9:16 hobe */
-    width: auto;
-    object-fit: cover;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-
-.hero-section::after { display: none; }  /* desktop e overlay lagbe na */
-
-/* ===== Phone ===== */
 @media (max-width: 768px) {
-    .hero-section {
-        height: 100svh;          /* phone er pura screen */
-        min-height: 560px;
-        padding: 0;
-        justify-content: flex-start;
-    }
-
-    .hero-video {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        aspect-ratio: auto;
-        border-radius: 0;
-        box-shadow: none;
-        z-index: 0;
-    }
-
     .hero-section::after {
-        display: block;
-        content: "";
-        position: absolute;
-        inset: 0;
         background: linear-gradient(
             to bottom,
             rgba(255, 255, 255, 0.92) 0%,
-            rgba(255, 255, 255, 0.75) 45%,
-            rgba(255, 255, 255, 0.15) 100%
+            rgba(255, 255, 255, 0.7) 50%,
+            rgba(255, 255, 255, 0.1) 100%
         );
-        z-index: 1;
     }
+
+    .hero-section { align-items: flex-start; }
 
     .hero-content {
         max-width: 100%;
-        padding: 90px 20px 20px;   /* navbar er niche theke shuru */
+        padding: 40px 20px;
     }
 
     .hero-content h1 { font-size: 32px; }
