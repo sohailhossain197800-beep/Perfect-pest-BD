@@ -93,7 +93,7 @@ h1 {
 /* ===== Desktop / Tablet ===== */
 .hero-section {
     position: relative;
-    width: 100%;
+    width: 80%;
     height: 100vh;            /* fallback */
     height: 100svh;           /* phone e address bar er jonno thik thake */
     min-height: 500px;
