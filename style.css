@@ -121,9 +121,9 @@ h1 {
     background: linear-gradient(
         to right,
         rgba(255, 255, 255, 0.97) 0%,
-        rgba(255, 255, 255, 0.92) 22%,
-        rgba(255, 255, 255, 0.6) 38%,
-        rgba(255, 255, 255, 0) 52%
+        rgba(255, 255, 255, 0.92) 25%,
+        rgba(255, 255, 255, 0.6) 50%,
+        rgba(255, 255, 255, 0) 100%
     );
     z-index: 1;
     pointer-events: none;
