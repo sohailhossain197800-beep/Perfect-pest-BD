@@ -132,13 +132,14 @@ h1 {
 /* Likha gradient er upore */
 .hero-section .hero-content {
     position: absolute !important;
-    top: 0 !important;                              /* section er upor theke shuru */
+    top: 50% !important;                            /* upor-niche majhkhane (left-center) */
+    transform: translateY(-50%);
     left: clamp(16px, 3vw, 40px) !important;        /* bam theke doori (40px) */
     margin: 0 !important;
     z-index: 5;
     width: 38%;
     max-width: 480px;
-    padding: 60px 0 0 0;                            /* 60px = upor theke doori */
+    padding: 0;
     text-align: left;
 }
 
@@ -429,6 +430,7 @@ h1 {
     .hero-section .hero-content {
         left: 0 !important;
         top: 0 !important;
+        transform: none;
         width: 100%;
         max-width: 100%;
         padding: 30px 20px 0;
