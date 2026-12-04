@@ -90,102 +90,55 @@ html, body { margin: 0; padding: 0; }
 .hero-section {
     position: relative;
     width: 100%;
-    height: 70vh;             /* ager 100vh theke kom, nil dag porjonto */
+    height: 70vh;
     min-height: 420px;
     max-height: 600px;
     display: flex;
     align-items: center;
-    justify-content: flex-start;   /* likha bame jabe */
+    justify-content: flex-start;
+    padding: 0;
     overflow: hidden;
 }
 
-.hero-video {
+.hero-section .hero-video {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;   /* niche diye kete jabe */
+    object-position: center top;
     z-index: 0;
 }
 
-/* Bam dike 30% white, dane transparent */
+/* Bam dike white fade, dane transparent */
 .hero-section::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
         to right,
-        rgba(255, 255, 255, 0.3) 0%,
-        rgba(255, 255, 255, 0.3) 35%,
-        rgba(255, 255, 255, 0) 100%
+        rgba(255, 255, 255, 0.6) 0%,
+        rgba(255, 255, 255, 0.35) 35%,
+        rgba(255, 255, 255, 0) 70%
     );
     z-index: 1;
+    pointer-events: none;
 }
 
-.hero-content {
+.hero-section .hero-content {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 440px;         /* width kom, likha bame joma thakbe */
-    margin: 0;
-    padding: 0 0 0 5%;        /* bam dik theke 5% */
+    max-width: 440px;
+    margin: 0 auto 0 0;     /* bam dike lege thakbe, center hobe na */
+    padding: 0 0 0 5%;
     text-align: left;
 }
 
-.hero-content h1 { font-size: 48px; margin: 0 0 8px; color: #109c2a; }
-.hero-content h2 { font-size: 26px; margin: 0 0 10px; }
-.hero-content p  { font-size: 17px; margin: 0 0 20px; }
+.hero-section .hero-content h1 { font-size: 48px; margin:
 
-/* Book Now button */
-.hero-btn {
-    display: inline-block;
-    padding: 12px 28px;
-    background-color: #ffffff;
-    color: #008000;
-    border: 2px solid #008000;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 16px;
-    border-radius: 8px;
-    transition: all 0.25s ease-in-out;
-}
-
-.hero-btn:hover {
-    background-color: #008000;
-    color: #ffffff;
-}
-
-@media (max-width: 768px) {
-    .hero-section {
-        height: 75svh;
-        min-height: 440px;
-        align-items: flex-start;
-    }
-
-    .hero-content {
-        max-width: 100%;
-        padding: 30px 20px;
-    }
-
-    .hero-section::after {
-        background: linear-gradient(
-            to bottom,
-            rgba(255, 255, 255, 0.3) 0%,
-            rgba(255, 255, 255, 0.3) 60%,
-            rgba(255, 255, 255, 0) 100%
-        );
-    }
-
-    .hero-content h1 { font-size: 32px; }
-    .hero-content h2 { font-size: 20px; }
-    .hero-content p  { font-size: 15px; }
-}
-
-@media (max-width: 480px) {
-    .hero-content h1 { font-size: 27px; }
-}.image-box {
+.image-box {
     width: 50%;
     display: block;
     border-radius: 15px;
