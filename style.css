@@ -109,7 +109,7 @@ h1 {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center bottom;   /* upor theke kate, niche beshi dekha jabe */
+    object-position: center 10%;   /* niche theke kate, upore face dekha jabe. 0% = sobcheye beshi upor dekha jay */
     z-index: 0;
 }
 
@@ -131,12 +131,14 @@ h1 {
 
 /* Likha gradient er upore */
 .hero-section .hero-content {
-    position: relative;
+    position: absolute !important;
+    top: 0 !important;                              /* section er upor theke shuru */
+    left: clamp(16px, 3vw, 40px) !important;        /* bam theke doori (40px) */
+    margin: 0 !important;
     z-index: 5;
     width: 38%;
     max-width: 480px;
-    margin: 0;
-    padding: 60px 0 0 clamp(16px, 3vw, 40px);   /* 60px = upor theke doori, 40px = bam theke doori */
+    padding: 60px 0 0 0;                            /* 60px = upor theke doori */
     text-align: left;
 }
 
@@ -425,6 +427,8 @@ h1 {
     }
 
     .hero-section .hero-content {
+        left: 0 !important;
+        top: 0 !important;
         width: 100%;
         max-width: 100%;
         padding: 30px 20px 0;
