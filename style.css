@@ -108,7 +108,7 @@ h1 {
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%;
+    width: 80%;
     height: 100%;
     object-fit: cover;          /* faka rakhbe na, pura bhore dibe */
     object-position: center top; /* top fix thakbe, kete gele niche theke katbe */
