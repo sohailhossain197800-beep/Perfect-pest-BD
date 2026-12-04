@@ -85,22 +85,17 @@ h1 {
 /* ==================================
    HERO VIDEO - FIXED POSITION
 ================================== */
+html, body { margin: 0; padding: 0; }
 
-/* ==================================
-   HERO SECTION & COMPACT CENTER VIDEO
-================================== */
-
-/* ===== Desktop / Tablet ===== */
 .hero-section {
     position: relative;
-    width: 80%;
-    height: 100vh;            /* fallback */
-    height: 100svh;           /* phone e address bar er jonno thik thake */
-    min-height: 500px;
-    margin: 0;
-    padding: 0;
+    width: 100%;
+    height: 70vh;             /* ager 100vh theke kom, nil dag porjonto */
+    min-height: 420px;
+    max-height: 600px;
     display: flex;
     align-items: center;
+    justify-content: flex-start;   /* likha bame jabe */
     overflow: hidden;
 }
 
@@ -108,22 +103,22 @@ h1 {
     position: absolute;
     top: 0;
     left: 0;
-    width: 80%;
+    width: 100%;
     height: 100%;
-    object-fit: cover;          /* faka rakhbe na, pura bhore dibe */
-    object-position: center top; /* top fix thakbe, kete gele niche theke katbe */
+    object-fit: cover;
+    object-position: center top;   /* niche diye kete jabe */
     z-index: 0;
 }
 
-/* Text porar jonno halka white gradient */
+/* Bam dike 30% white, dane transparent */
 .hero-section::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
         to right,
-        rgba(255, 255, 255, 0.92) 0%,
-        rgba(255, 255, 255, 0.7) 40%,
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(255, 255, 255, 0.3) 35%,
         rgba(255, 255, 255, 0) 100%
     );
     z-index: 1;
@@ -132,25 +127,55 @@ h1 {
 .hero-content {
     position: relative;
     z-index: 2;
-    max-width: 560px;
-    padding: 0 8%;
+    width: 100%;
+    max-width: 440px;         /* width kom, likha bame joma thakbe */
+    margin: 0;
+    padding: 0 0 0 5%;        /* bam dik theke 5% */
+    text-align: left;
+}
+
+.hero-content h1 { font-size: 48px; margin: 0 0 8px; color: #109c2a; }
+.hero-content h2 { font-size: 26px; margin: 0 0 10px; }
+.hero-content p  { font-size: 17px; margin: 0 0 20px; }
+
+/* Book Now button */
+.hero-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: #ffffff;
+    color: #008000;
+    border: 2px solid #008000;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 8px;
+    transition: all 0.25s ease-in-out;
+}
+
+.hero-btn:hover {
+    background-color: #008000;
+    color: #ffffff;
 }
 
 @media (max-width: 768px) {
-    .hero-section::after {
-        background: linear-gradient(
-            to bottom,
-            rgba(255, 255, 255, 0.92) 0%,
-            rgba(255, 255, 255, 0.7) 50%,
-            rgba(255, 255, 255, 0.1) 100%
-        );
+    .hero-section {
+        height: 75svh;
+        min-height: 440px;
+        align-items: flex-start;
     }
-
-    .hero-section { align-items: flex-start; }
 
     .hero-content {
         max-width: 100%;
-        padding: 40px 20px;
+        padding: 30px 20px;
+    }
+
+    .hero-section::after {
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.3) 0%,
+            rgba(255, 255, 255, 0.3) 60%,
+            rgba(255, 255, 255, 0) 100%
+        );
     }
 
     .hero-content h1 { font-size: 32px; }
@@ -160,8 +185,7 @@ h1 {
 
 @media (max-width: 480px) {
     .hero-content h1 { font-size: 27px; }
-}
-.image-box {
+}.image-box {
     width: 50%;
     display: block;
     border-radius: 15px;
