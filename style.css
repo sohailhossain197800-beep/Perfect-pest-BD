@@ -1,23 +1,45 @@
+/* ==================================
+   RESET & BASE
+================================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-.logo {
-    width: 60px;
-    height: 60px;
-    background-image: url('logo.jpg'); /* Replace with your logo image path */
-    background-size: cover;
-    display: inline-block;
-    vertical-align: middle;
-    margin-right: 20px;
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* html e overflow dewa jabe na, nahole sticky navbar kaj kore na */
+body {
+    overflow-x: clip;
+}
+
+img {
+    max-width: 100%;
 }
 
 h1 {
     font-family: Archivo_Black, sans-serif;
     font-size: 50px;
     color: #129e29;
+}
+
+/* ==================================
+   NAVBAR
+================================== */
+.logo {
+    width: 60px;
+    height: 60px;
+    background-image: url('logo.jpg');
+    background-size: cover;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 20px;
 }
 
 #navbar {
@@ -27,9 +49,11 @@ h1 {
     align-items: center;
     justify-content: center;
     color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-/* Link Styling */
 #navbar a {
     margin: 0 40px;
     text-align: center;
@@ -41,7 +65,6 @@ h1 {
     display: inline-block;
 }
 
-/* Niche Underline / Dag (Hidden by default) */
 #navbar a::after {
     content: '';
     position: absolute;
@@ -49,44 +72,23 @@ h1 {
     height: 3px;
     bottom: 0;
     left: 0;
-    background-color: #ffffff; /* Dag er color (White) */
+    background-color: #ffffff;
     transition: width 0.3s ease-in-out;
 }
 
-/* Hover and Active State Underline */
 #navbar a:hover::after,
 #navbar a.active::after {
     width: 100%;
 }
 
-/* Bakigulo unchanged thakbe */
-.service-section {
-    display: flex;
-    align-items: center;
-    gap: 50px;
-    max-width: 1200px;
-    margin: 60px auto;
-    padding: 30px;
-}
-#navbar {
-    background: #008000;
-    height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    position: sticky; /* Page scroll korleo upore atke thakbe */
-    top: 0;            /* Screen er ekdom upore thakbe */
-    z-index: 1000;     /* Jate onno kono content navbar er upore chole na ashe */
-}
-
-
-
 /* ==================================
-   HERO VIDEO - FIXED POSITION
+   HERO VIDEO
+   HTML structure:
+   <section class="hero-section">
+       <video class="hero-video" ...></video>
+       <div class="hero-content"> h1, h2, p, a.hero-btn </div>
+   </section>
 ================================== */
-html, body { margin: 0; padding: 0; }
-
 .hero-section {
     position: relative;
     width: 100%;
@@ -94,8 +96,8 @@ html, body { margin: 0; padding: 0; }
     min-height: 420px;
     max-height: 600px;
     display: flex;
-    align-items: center;
-    justify-content: flex-start;
+    align-items: flex-start;        /* likha upor e */
+    justify-content: flex-start;    /* likha bame */
     padding: 0;
     overflow: hidden;
 }
@@ -111,37 +113,82 @@ html, body { margin: 0; padding: 0; }
     z-index: 0;
 }
 
-/* Bam dike white fade, dane transparent */
+/* Bam dike gharo white, dhire dhire fade, dane video clear */
 .hero-section::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
-        to left,
-        rgba(255, 255, 255, 0.95) 0%,
-        rgba(255, 255, 255, 0.8) 25%,
-        rgba(255, 255, 255, 0.35) 50%,
-        rgba(255, 255, 255, 0) 70%
+        to right,
+        rgba(255, 255, 255, 0.97) 0%,
+        rgba(255, 255, 255, 0.92) 22%,
+        rgba(255, 255, 255, 0.6) 38%,
+        rgba(255, 255, 255, 0) 52%
     );
     z-index: 1;
     pointer-events: none;
 }
-    z-index: 1;
-    pointer-events: none;
-}
 
+/* Likha gradient er upore */
 .hero-section .hero-content {
     position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 440px;
-    margin: 0 auto 0 0;     /* bam dike lege thakbe, center hobe na */
-    padding: 0 0 0 5%;
+    z-index: 5;
+    width: 38%;
+    max-width: 480px;
+    margin: 0;
+    padding: 60px 0 0 5%;     /* 60px = upor theke doori */
     text-align: left;
 }
 
-.hero-section .hero-content h1 { font-size: 48px; margin:
+.hero-section .hero-content h1 {
+    font-size: clamp(30px, 4vw, 48px);
+    margin: 0 0 8px;
+    color: #109c2a;
 }
+
+.hero-section .hero-content h2 {
+    font-size: clamp(20px, 2.2vw, 26px);
+    margin: 0 0 10px;
+    color: #111;
+}
+
+.hero-section .hero-content p {
+    font-size: clamp(15px, 1.5vw, 17px);
+    margin: 0 0 20px;
+    color: #111;
+}
+
+/* Book Now button */
+.hero-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: #ffffff;
+    color: #008000;
+    border: 2px solid #008000;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 8px;
+    transition: all 0.25s ease-in-out;
+}
+
+.hero-btn:hover {
+    background-color: #008000;
+    color: #ffffff;
+}
+
+/* ==================================
+   BED BUG / SERVICE SECTION
+================================== */
+.service-section {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 30px;
+}
+
 .image-box {
     width: 50%;
     display: block;
@@ -185,6 +232,9 @@ html, body { margin: 0; padding: 0; }
     font-size: 17px;
 }
 
+/* ==================================
+   TERMITE SECTION
+================================== */
 .termite-section {
     display: flex;
     align-items: center;
@@ -296,74 +346,38 @@ html, body { margin: 0; padding: 0; }
     color: white;
 }
 
-@media (max-width: 768px) {
-    .termite-section {
-        flex-direction: column;
-        gap: 30px;
-        margin: 30px auto;
-        padding: 20px;
-    }
-
-    .termite-image,
-    .termite-content {
-        width: 100%;
-    }
-
-    .termite-content h1 {
-        font-size: 28px;
-    }
-
-    .termite-content h2 {
-        font-size: 21px;
-    }
-
-    .termite-content p {
-        font-size: 16px;
-    }
-}
-/* Explore More Services Button */
+/* ==================================
+   EXPLORE MORE SERVICES BUTTON
+================================== */
 .explore-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background-color: #ffffff;      /* White background */
-  color: #008000;                 /* Green text color */
-  padding: 12px 28px;
-  border-radius: 12px;            /* Rounded corners */
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 18px;
-  border: 2px solid #008000;       /* Green border */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease-in-out;
-  cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #ffffff;
+    color: #008000;
+    padding: 12px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    border: 2px solid #008000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
 }
 
-/* Mouse hover korle Green color hobe */
 .explore-btn:hover {
-  background-color: #008000;      /* Green background on hover */
-  color: #ffffff;                 /* White text on hover */
-  box-shadow: 0 6px 15px rgba(0, 128, 0, 0.3);
-  transform: translateY(-2px);    /* Dynamic lift effect */
+    background-color: #008000;
+    color: #ffffff;
+    box-shadow: 0 6px 15px rgba(0, 128, 0, 0.3);
+    transform: translateY(-2px);
 }
 
 /* ==================================
-   MOBILE RESPONSIVE DESIGN
-   Perfect Pest BD
+   MOBILE RESPONSIVE
+   (shobar sheshe, jate ager rule override kore)
 ================================== */
-
-html, body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-}
-
-img {
-    max-width: 100%;
-}
-
-/* Navbar Responsive */
 @media (max-width: 768px) {
 
     #navbar {
@@ -387,7 +401,6 @@ img {
         padding-bottom: 4px;
     }
 
-    /* Main Heading */
     h1 {
         font-size: 32px;
     }
@@ -395,6 +408,31 @@ img {
     h2 {
         font-size: 21px;
     }
+
+    /* Hero: upor theke white gradient, likha upor e */
+    .hero-section {
+        height: 75svh;
+        min-height: 440px;
+    }
+
+    .hero-section::after {
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.8) 40%,
+            rgba(255, 255, 255, 0) 80%
+        );
+    }
+
+    .hero-section .hero-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 30px 20px 0;
+    }
+
+    .hero-section .hero-content h1 { font-size: 32px; }
+    .hero-section .hero-content h2 { font-size: 20px; }
+    .hero-section .hero-content p  { font-size: 15px; }
 
     /* Bed Bug Section */
     .service-section {
@@ -419,7 +457,12 @@ img {
         border-radius: 12px;
     }
 
+    .image-box {
+        width: 100%;
+    }
+
     .text-box {
+        width: 100%;
         font-size: 15px;
         line-height: 1.7;
     }
@@ -466,13 +509,11 @@ img {
         font-size: 15px;
     }
 
-    /* Explore Button */
     .explore-btn {
         font-size: 15px;
         padding: 11px 20px;
     }
 
-    /* Contact Box */
     .termite-contact,
     .contact-box {
         padding: 15px;
@@ -480,7 +521,6 @@ img {
     }
 }
 
-/* Small Mobile Screens */
 @media (max-width: 480px) {
 
     #navbar a {
@@ -494,6 +534,10 @@ img {
     }
 
     h1 {
+        font-size: 27px;
+    }
+
+    .hero-section .hero-content h1 {
         font-size: 27px;
     }
 
